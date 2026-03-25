@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seafood Works Recovery Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <img
+              class="brand-logo"
+              src="302070593_472488361555100_4317027222858265346_n.jpg"
+              alt="Seafood Works logo"
+            />
+            <div class="brand-text">
+              <p class="eyebrow">Seafood Works</p>
+              <p class="brand-tag">Recovery and pricing calculator</p>
+            </div>
+          </div>
+          <h1>Recovery Cost Calculator</h1>
+          <p class="hero-text">
+            Estimate your true cost per saleable kilogram after yield recovery,
+            processing costs, and operating overhead, then turn that into a
+            practical selling price.
+          </p>
+        </div>
+        <div class="hero-metric">
+          <span class="metric-label">Live break-even</span>
+          <strong id="heroBreakEven">$0.00/kg</strong>
+          <span class="metric-note" id="heroNote">Waiting for inputs</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel input-panel">
+          <div class="panel-heading">
+            <h2>Product Batch</h2>
+            <p>Enter the batch you are pricing right now.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Product name</span>
+              <input id="productName" type="text" value="Barramundi Fillets" />
+            </label>
+
+            <label class="field">
+              <span>Raw input weight (kg)</span>
+              <input id="rawWeightKg" type="number" min="0" step="0.1" value="50" />
+            </label>
+
+            <label class="field">
+              <span>Buy price ($/kg)</span>
+              <input id="buyPricePerKg" type="number" min="0" step="0.01" value="14.8" />
+            </label>
+
+            <label class="field">
+              <span>Expected recovery (%)</span>
+              <input id="recoveryRate" type="number" min="0" max="100" step="0.1" value="63" />
+            </label>
+
+            <label class="field">
+              <span>Freight or delivery ($)</span>
+              <input id="freightCost" type="number" min="0" step="0.01" value="35" />
+            </label>
+
+            <label class="field">
+              <span>Ice, packing, consumables ($)</span>
+              <input id="packingCost" type="number" min="0" step="0.01" value="22" />
+            </label>
+
+            <label class="field">
+              <span>Processing labour ($)</span>
+              <input id="labourCost" type="number" min="0" step="0.01" value="90" />
+            </label>
+
+            <label class="field">
+              <span>Other direct costs ($)</span>
+              <input id="otherCost" type="number" min="0" step="0.01" value="18" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel input-panel">
+          <div class="panel-heading">
+            <h2>Overhead And Pricing</h2>
+            <p>Spread operating costs across projected saleable volume.</p>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Monthly operating costs ($)</span>
+              <input id="monthlyOverhead" type="number" min="0" step="0.01" value="18500" />
+            </label>
+
+            <label class="field">
+              <span>Projected monthly saleable kg</span>
+              <input id="monthlySellableKg" type="number" min="0.1" step="0.1" value="4200" />
+            </label>
+
+            <label class="field">
+              <span>Extra overhead on this item ($/kg)</span>
+              <input id="extraOverheadPerKg" type="number" min="0" step="0.01" value="0" />
+            </label>
+
+            <label class="field">
+              <span>Target margin (%)</span>
+              <input id="targetMargin" type="number" min="0" max="95" step="0.1" value="35" />
+            </label>
+
+            <label class="field">
+              <span>Retail rounding ($)</span>
+              <input id="roundingStep" type="number" min="0" step="0.01" value="0.5" />
+            </label>
+          </div>
+
+          <div class="formula-block">
+            <p class="formula-label">Core formula</p>
+            <p id="formulaText">
+              True cost/kg = (raw cost + direct costs) / saleable kg + overhead/kg
+            </p>
+          </div>
+        </section>
+
+        <section class="panel results-panel wide">
+          <div class="panel-heading">
+            <h2>Recovery Results</h2>
+            <p>Use these numbers to set price quickly and defend the decision.</p>
+          </div>
+
+          <div class="result-grid">
+            <article class="result-card accent">
+              <span>Saleable yield</span>
+              <strong id="sellableKg">0.00 kg</strong>
+              <small id="wasteKg">Waste: 0.00 kg</small>
+            </article>
+
+            <article class="result-card">
+              <span>Raw product spend</span>
+              <strong id="rawSpend">$0.00</strong>
+              <small id="directCosts">Direct costs: $0.00</small>
+            </article>
+
+            <article class="result-card">
+              <span>Operating overhead</span>
+              <strong id="overheadPerKg">$0.00/kg</strong>
+              <small id="overheadBatch">$0.00 allocated to batch</small>
+            </article>
+
+            <article class="result-card accent">
+              <span>True cost per kg</span>
+              <strong id="trueCostPerKg">$0.00/kg</strong>
+              <small id="batchCost">$0.00 full batch cost</small>
+            </article>
+          </div>
+
+          <div class="pricing-layout">
+            <div class="pricing-table-wrap">
+              <table class="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Margin target</th>
+                    <th>Price/kg</th>
+                    <th>Rounded price/kg</th>
+                  </tr>
+                </thead>
+                <tbody id="pricingRows"></tbody>
+              </table>
+            </div>
+
+            <aside class="insight-card">
+              <p class="insight-label">Recommended sell price</p>
+              <strong id="recommendedPrice">$0.00/kg</strong>
+              <p id="recommendedDetail">
+                Based on target margin and retail rounding.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel wide explanation-panel">
+          <div class="panel-heading">
+            <h2>How This Batch Was Costed</h2>
+            <p>This summary updates live so management can see what drives the price.</p>
+          </div>
+
+          <div id="calculationSummary" class="summary-copy"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
